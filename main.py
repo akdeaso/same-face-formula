@@ -12,10 +12,10 @@ import sys
 
 ENTRY = (
     'TRIPLE-LOCK PORTRAIT: seed 7319, --cref face.png --cw 92 --sref style.png --sw 140 --ar 4:5\n'
-    "FACE (never edit, verbatim): Nadia, 34, oval face, eyes 32% face-width apart, straight brows, narrow nose, full lower lip, mole left cheek 8mm under eye, widow's-peak hairline, pores.\n"
+    "FACE (never edit, verbatim): Nadia, 34, oval face, eyes 32% face-width apart, straight black brows, narrow nose, full lower lip, mole left cheek 8mm under eye, widow's-peak hairline, pores.\n"
     'STYLE+LIGHT (never edit): matte gouache, paper grain, palette #173F35 #E9A13B #FAF3E3 #8C4A2F only; key 3200K left 45°, rim 5600K behind-right, 3:1 contrast.\n'
     'TEMPLATE: [FACE]+[STYLE+LIGHT]+[POSE=3/4 level]+[WARDROBE=rust coat]+[CAMERA=85mm]+[SCENE=tram stop].\n'
-    '3 SCENES, same Nadia: 1 rainy tram stop, ticket, 85mm; 2 night market, laughing in steam, 35mm; 3 dawn rooftop, watering tomatoes, low angle. Mole/hairline/palette/key-left hold in all.\n'
+    '3 SCENES, Nadia: 1 rainy tram stop, ticket, 85mm; 2 night market, laughing in steam, 35mm; 3 dawn rooftop, watering tomatoes, low angle. Mole/hairline/palette/key-left hold in all.\n'
     'CHECK pass/fail: eye gap 30-34%, left mole present, nose shadow right, only 4 hex colours, 5 fingers/hand, grain not plastic — any miss=fail: redo scene, never locks.\n'
     'REUSE: swap only POSE/WARDROBE/CAMERA/SCENE; new face: swap FACE+face.png, keep style/light/seed/checks.\n'
 )
