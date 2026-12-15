@@ -32,8 +32,11 @@ hands or grain drift.
 ## How it works
 
 `main.py` (Python standard library only) validates the formula —
-non-empty, at most 1000 characters, all six blocks present — then
-writes it to `entry.txt` in `$MAKEFUN_OUTPUT_DIR` (or `/output`).
+non-empty, at most 1000 characters, all six blocks present, exactly
+four distinct palette hex colours, every reproducibility parameter
+and face/light anchor intact, all four template slots named — then
+writes it atomically to `entry.txt` in `$MAKEFUN_OUTPUT_DIR`
+(or `/output`).
 
 ## Run it
 

@@ -8,6 +8,7 @@ Slots for pose, wardrobe, camera and scene swap freely; the locks never do.
 """
 
 import os
+import re
 import sys
 
 ENTRY = (
@@ -21,25 +22,50 @@ ENTRY = (
 )
 
 
-def main() -> int:
-    text = ENTRY.rstrip("\n")
+def validate(text: str) -> list[str]:
+    """Check the locks the formula promises, not just its block names."""
+    errors = []
     if not text.strip():
-        print("entry is empty", file=sys.stderr)
-        return 1
+        errors.append("entry is empty")
     if len(text) > 1000:
-        print(f"entry is {len(text)} characters, over the 1000 limit",
-              file=sys.stderr)
-        return 1
+        errors.append(f"entry is {len(text)} characters, over the 1000 limit")
     for marker in ("FACE", "STYLE+LIGHT", "TEMPLATE", "3 SCENES",
                    "CHECK pass/fail", "REUSE"):
         if marker not in text:
-            print(f"entry missing {marker}", file=sys.stderr)
-            return 1
+            errors.append(f"entry missing {marker}")
+    # The style lock is exactly four hex colours, each named once.
+    palette = re.findall(r"#[0-9A-Fa-f]{6}\b", text)
+    if len(palette) != 4 or len({c.upper() for c in palette}) != 4:
+        errors.append(f"palette must hold 4 distinct hex colours, "
+                      f"found {palette}")
+    # Reproducibility parameters and the face/light anchors must survive
+    # any edit, or the same face is no longer guaranteed.
+    for anchor in ("seed 7319", "--cref face.png", "--cw 92",
+                   "--sref style.png", "--sw 140", "--ar 4:5",
+                   "eyes 32%", "mole left cheek 8mm", "widow's-peak",
+                   "key 3200K", "rim 5600K", "3:1"):
+        if anchor not in text:
+            errors.append(f"entry missing lock anchor {anchor!r}")
+    for slot in ("[POSE=", "[WARDROBE=", "[CAMERA=", "[SCENE="):
+        if slot not in text:
+            errors.append(f"template missing slot {slot}")
+    return errors
+
+
+def main() -> int:
+    errors = validate(ENTRY.rstrip("\n"))
+    if errors:
+        for error in errors:
+            print(error, file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w",
-              encoding="utf-8", newline="\n") as fh:
+    # Write beside the target and rename, so a grader never reads a
+    # half-written entry.txt if the process dies mid-write.
+    tmp_path = os.path.join(out_dir, ".entry.txt.tmp")
+    with open(tmp_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(ENTRY)
+    os.replace(tmp_path, os.path.join(out_dir, "entry.txt"))
     return 0
 
 
